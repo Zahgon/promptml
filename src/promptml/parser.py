@@ -27,108 +27,63 @@ class PromptMLTransformer(Transformer):
 
     def start(self, items):
         """Extract the start section content."""
-        prompt = {}
-        vars_ = {}
-        for item in items:
-            if item["type"] == "vars":
-                vars_ = item["data"]
-            elif item["type"] == "prompt":
-                prompt = item["data"]
-
-        # context seems to be a keyword in Python, so we'll use context_ instead
-        context_ = prompt["context"]
-        objective = prompt["objective"]
-
-        # Replace variables in context and objective with values
-        for k, v in vars_.items():
-            context_ = context_.replace(r"$" + k, v.replace("'", "").replace('"', ""))
-            objective = objective.replace(r"$" + k, v.replace("'", "").replace('"', ""))
-
-        prompt["context"] = context_
-        prompt["objective"] = objective
-
-        return prompt
+        pass
 
     def block(self, items):
         """Extract the block content."""
-        return items[0]
+        pass
 
     def category(self, items):
         """Extract the category content."""
-        return {"category": items[0].strip()}
+        pass
 
     def prompt(self, items):
         """Extract the prompt content."""
-        sections = {}
-        for child in items:
-            if hasattr(child, "data") and child.data == "section":
-                data = child.children[0]
-                sections.update(data)
-            else:
-                sections.update(child)
-
-        return {"type": "prompt", "data": sections}
+        pass
 
     def context(self, items):
         """Extract the context section content."""
-        return {"context": items[0].strip()}
+        pass
 
     def objective(self, items):
         """Extract the objective section content."""
-        return {"objective": items[0].strip()}
+        pass
 
     def instructions(self, items):
         """Extract the instructions section content."""
-        steps = [item.value.strip() for item in items]
-        return {"instructions": steps}
+        pass
 
     def instruction(self, items):
         """Extract the instruction content."""
-        return items[0]
+        pass
 
     def examples(self, items):
         """Extract the examples section content."""
-        examples = list(items)
-        return {"examples": examples}
+        pass
 
     def example(self, items):
         """Extract the example content."""
-        input_text = items[0].children[0].strip()
-        output_text = items[1].children[0].strip()
-        return {"input": input_text, "output": output_text}
+        pass
 
     def constraints(self, items):
         """Extract the constraints section content."""
-        constraints = {}
-        for item in items:
-            constraints.update(item.children[0])
-
-        return {"constraints": constraints}
+        pass
 
     def length(self, items):
         """Extract the length constraint content."""
-        min_length = int(items[0])
-        max_length = int(items[1])
-        return {"length": {"min": min_length, "max": max_length}}
+        pass
 
     def tone(self, items):
         """Extract the tone constraint content."""
-        return {"tone": items[0].strip()}
+        pass
 
     def difficulty(self, items):
         """Extract the difficulty constraint content."""
-        return {"difficulty": items[0].strip()}
+        pass
 
     def var_block(self, items):
         """Extract the variable block content."""
-        var_map = {}
-
-        for item in items:
-            var_symbol = item.children[0].strip()
-            var_value = item.children[1].strip()
-            var_map[var_symbol] = var_value
-
-        return {"type": "vars", "data": var_map}
+        pass
 
     def metadata(self, items):
         """
@@ -140,29 +95,11 @@ class PromptMLTransformer(Transformer):
         Returns:
             dict: A dictionary containing the extracted metadata section content.
         """
-        metadata = {}
-
-        for item in items:
-            key = item.children[0].strip()
-            if key:
-                prop_type = item.children[1].type
-                value = item.children[1].strip()
-
-                if prop_type == "NUMBER":
-                    try:
-                        value = int(value)
-                    except ValueError:
-                        value = float(value)
-                elif prop_type == "STRING":
-                    value = value.strip('"').strip("'")
-
-                metadata[key] = value
-
-        return {"metadata": metadata}
+        pass
 
     def text(self, items):
         """Extract the text content."""
-        return items[0]
+        pass
 
 
 class PromptParser:
@@ -192,28 +129,25 @@ class PromptParser:
         Returns:
             dict: A dictionary containing the prompt information.
         """
-        self._parse_prompt()
-        return self.prompt
+        pass
 
     def _parse_prompt(self):
         """
         Parse the prompt section of the DSL code and extract the prompt content.
         """
-        tree = self.parser.parse(self.code)
-        self.prompt = PromptParser.transformer.transform(tree)
-        return self.prompt
+        pass
 
     def to_json(self, indent=None):
         """Serialize the prompt data to JSON."""
-        return self.json_serializer.serialize(self.prompt, indent=indent)
+        pass
 
     def to_yaml(self):
         """Serialize the prompt data to YAML."""
-        return self.yaml_serializer.serialize(self.prompt)
+        pass
 
     def to_xml(self):
         """Serialize the prompt data to XML."""
-        return self.xml_serializer.serialize(self.prompt)
+        pass
 
 
 class PromptParserFromFile(PromptParser):
